@@ -1,3 +1,5 @@
+import paymentRoutes from './modules/payments/payment.routes.js';
+import { stripeWebhook } from './modules/payments/webhook.controller.js';
 import billingRoutes from './modules/billing/billing.routes.js';
 import lifecycleRoutes from './modules/leases/lifecycle.routes.js';
 import leaseRoutes from './modules/leases/lease.routes.js';
@@ -22,6 +24,8 @@ app.use(cors({
     origin: process.env.CLIENT_URL || 'http://localhost:5174',
     credentials: true
 }));
+
+app.post('/api/payments/webhook', express.raw({ type: 'application/json', limit: '2mb' }), stripeWebhook);
 
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -59,6 +63,7 @@ app.use('/api/applications', applicationRoutes);
 app.use('/api/leases', lifecycleRoutes);
 app.use('/api/leases', leaseRoutes);
 app.use('/api/billing', billingRoutes);
+app.use('/api/payments', paymentRoutes);
 app.use('/api', propertyRoutes);
 
 app.use((req, res) => {
@@ -69,6 +74,13 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
+    if (err.code === 'P2034') {
+        return res.status(409).json({
+            success: false,
+            message: 'Concurrent update detected. Please retry.'
+        });
+    }
+
         if (err.code === 'P2002') {
         return res.status(409).json({
             success: false,
@@ -94,6 +106,8 @@ app.use((err, req, res, next) => {
 });
 
 export default app;
+
+
 
 
 
