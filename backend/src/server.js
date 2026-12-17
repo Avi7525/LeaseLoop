@@ -1,9 +1,17 @@
 import dotenv from 'dotenv';
 import app from './app.js';
+import prisma from './config/database.js';
+
+import {
+    startBillingScheduler,
+    stopBillingScheduler
+} from './workers/billing.scheduler.js';
 
 dotenv.config();
 
 const PORT = process.env.PORT || 5001;
+
+let shuttingDown = false;
 
 const server = app.listen(PORT, () => {
     console.log('========================================');
@@ -13,11 +21,46 @@ const server = app.listen(PORT, () => {
     console.log(`Server: http://localhost:${PORT}`);
     console.log(`Health: http://localhost:${PORT}/api/health`);
     console.log('========================================');
+
+    try {
+        startBillingScheduler();
+    } catch (error) {
+        console.error(
+            '[Billing] Scheduler startup failed:',
+            error.message
+        );
+    }
 });
 
 const shutdown = () => {
+    if (shuttingDown) return;
+
+    shuttingDown = true;
+
     console.log('Shutting down LeaseLoop server...');
-    server.close(() => process.exit(0));
+
+    stopBillingScheduler();
+
+    const timeout = setTimeout(() => {
+        console.error('Graceful shutdown timed out');
+        process.exit(1);
+    }, 15000);
+
+    timeout.unref();
+
+    server.close(async () => {
+        try {
+            await prisma.$disconnect();
+            clearTimeout(timeout);
+
+            console.log('LeaseLoop server stopped');
+
+            process.exit(0);
+        } catch (error) {
+            console.error('Shutdown failed:', error.message);
+            process.exit(1);
+        }
+    });
 };
 
 process.on('SIGINT', shutdown);
