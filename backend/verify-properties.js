@@ -1,7 +1,7 @@
 import readline from 'node:readline/promises';
 import crypto from 'node:crypto';
 
-const BASE = 'http://localhost:5001/api';
+const BASE = 'http://127.0.0.1:5001/api';
 const results = [];
 
 const rl = readline.createInterface({
@@ -283,3 +283,4 @@ console.log(`${passed}/${results.length} TESTS PASSED`);
 if (passed !== results.length) {
     process.exitCode = 1;
 }
+
