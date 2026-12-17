@@ -1,3 +1,4 @@
+import billingRoutes from './modules/billing/billing.routes.js';
 import lifecycleRoutes from './modules/leases/lifecycle.routes.js';
 import leaseRoutes from './modules/leases/lease.routes.js';
 import applicationRoutes from './modules/applications/application.routes.js';
@@ -57,6 +58,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/leases', lifecycleRoutes);
 app.use('/api/leases', leaseRoutes);
+app.use('/api/billing', billingRoutes);
 app.use('/api', propertyRoutes);
 
 app.use((req, res) => {
@@ -92,6 +94,7 @@ app.use((err, req, res, next) => {
 });
 
 export default app;
+
 
 
 

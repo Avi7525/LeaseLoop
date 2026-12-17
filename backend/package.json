@@ -8,7 +8,8 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "seed": "node prisma/seed.js",
-    "seed:properties": "node prisma/seed-properties.js"
+    "seed:properties": "node prisma/seed-properties.js",
+    "billing:run": "node src/jobs/run-billing.js"
   },
   "keywords": [],
   "author": "",
