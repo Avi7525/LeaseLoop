@@ -1,3 +1,5 @@
+import maintenanceInvoiceRoutes from './modules/maintenance-invoices/invoice.routes.js';
+import maintenanceRoutes from './modules/maintenance/maintenance.routes.js';
 import paymentRoutes from './modules/payments/payment.routes.js';
 import { stripeWebhook } from './modules/payments/webhook.controller.js';
 import billingRoutes from './modules/billing/billing.routes.js';
@@ -64,6 +66,9 @@ app.use('/api/leases', lifecycleRoutes);
 app.use('/api/leases', leaseRoutes);
 app.use('/api/billing', billingRoutes);
 app.use('/api/payments', paymentRoutes);
+
+app.use('/api/maintenance', maintenanceRoutes);
+app.use('/api/maintenance-invoices', maintenanceInvoiceRoutes);
 app.use('/api', propertyRoutes);
 
 app.use((req, res) => {
@@ -106,6 +111,9 @@ app.use((err, req, res, next) => {
 });
 
 export default app;
+
+
+
 
 
 
