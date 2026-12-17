@@ -1,3 +1,4 @@
+import applicationRoutes from './modules/applications/application.routes.js';
 import propertyRoutes from './modules/properties/property.routes.js';
 import authRoutes from './modules/auth/auth.routes.js';
 import express from 'express';
@@ -51,6 +52,7 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 
+app.use('/api/applications', applicationRoutes);
 app.use('/api', propertyRoutes);
 
 app.use((req, res) => {
@@ -86,5 +88,6 @@ app.use((err, req, res, next) => {
 });
 
 export default app;
+
 
 
