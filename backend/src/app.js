@@ -1,3 +1,4 @@
+import lifecycleRoutes from './modules/leases/lifecycle.routes.js';
 import leaseRoutes from './modules/leases/lease.routes.js';
 import applicationRoutes from './modules/applications/application.routes.js';
 import propertyRoutes from './modules/properties/property.routes.js';
@@ -8,7 +9,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 
 dotenv.config();
 
@@ -54,6 +55,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 
 app.use('/api/applications', applicationRoutes);
+app.use('/api/leases', lifecycleRoutes);
 app.use('/api/leases', leaseRoutes);
 app.use('/api', propertyRoutes);
 
@@ -90,6 +92,8 @@ app.use((err, req, res, next) => {
 });
 
 export default app;
+
+
 
 
 
