@@ -1,3 +1,8 @@
+﻿import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
+import analyticsRoutes from './modules/analytics/analytics.routes.js';
+import distributionRoutes from './modules/distributions/distribution.routes.js';
+import reportRoutes from './modules/financials/report.routes.js';
+import expenseRoutes from './modules/financials/expense.routes.js';
 import maintenanceInvoiceRoutes from './modules/maintenance-invoices/invoice.routes.js';
 import maintenanceRoutes from './modules/maintenance/maintenance.routes.js';
 import paymentRoutes from './modules/payments/payment.routes.js';
@@ -69,6 +74,11 @@ app.use('/api/payments', paymentRoutes);
 
 app.use('/api/maintenance', maintenanceRoutes);
 app.use('/api/maintenance-invoices', maintenanceInvoiceRoutes);
+app.use('/api/expenses', expenseRoutes);
+app.use('/api/financial-reports', reportRoutes);
+app.use('/api/distributions', distributionRoutes);
+app.use('/api/analytics', analyticsRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 app.use('/api', propertyRoutes);
 
 app.use((req, res) => {
@@ -111,15 +121,3 @@ app.use((err, req, res, next) => {
 });
 
 export default app;
-
-
-
-
-
-
-
-
-
-
-
-
