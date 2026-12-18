@@ -1,4 +1,5 @@
-﻿import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
+import notificationRoutes from './modules/notifications/notification.routes.js';
+import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
 import analyticsRoutes from './modules/analytics/analytics.routes.js';
 import distributionRoutes from './modules/distributions/distribution.routes.js';
 import reportRoutes from './modules/financials/report.routes.js';
@@ -79,6 +80,7 @@ app.use('/api/financial-reports', reportRoutes);
 app.use('/api/distributions', distributionRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/notifications', notificationRoutes);
 app.use('/api', propertyRoutes);
 
 app.use((req, res) => {

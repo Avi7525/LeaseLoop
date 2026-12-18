@@ -1,0 +1,1696 @@
+{
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/auth/register"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/refresh"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/admin-check"
+    },
+    {
+      "method": "GET",
+      "path": "/applications/available-units"
+    },
+    {
+      "method": "POST",
+      "path": "/applications"
+    },
+    {
+      "method": "GET",
+      "path": "/applications"
+    },
+    {
+      "method": "POST",
+      "path": "/applications/:id/credit-consent"
+    },
+    {
+      "method": "POST",
+      "path": "/applications/:id/credit-result"
+    },
+    {
+      "method": "PATCH",
+      "path": "/applications/:id/review"
+    },
+    {
+      "method": "POST",
+      "path": "/leases/:id/renewals"
+    },
+    {
+      "method": "GET",
+      "path": "/leases/:id/renewals"
+    },
+    {
+      "method": "PATCH",
+      "path": "/leases/:id/renewals/:renewalId/decision"
+    },
+    {
+      "method": "POST",
+      "path": "/leases/:id/inspections"
+    },
+    {
+      "method": "GET",
+      "path": "/leases/:id/inspections"
+    },
+    {
+      "method": "PATCH",
+      "path": "/leases/:id/inspections/:inspectionId/complete"
+    },
+    {
+      "method": "POST",
+      "path": "/leases/:id/deposits/receive"
+    },
+    {
+      "method": "GET",
+      "path": "/leases/:id/deposits"
+    },
+    {
+      "method": "POST",
+      "path": "/leases/:id/move-out"
+    },
+    {
+      "method": "POST",
+      "path": "/leases/:id/renewals/:renewalId/activate"
+    },
+    {
+      "method": "POST",
+      "path": "/leases"
+    },
+    {
+      "method": "GET",
+      "path": "/leases"
+    },
+    {
+      "method": "GET",
+      "path": "/leases/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/leases/:id/sign"
+    },
+    {
+      "method": "POST",
+      "path": "/leases/:id/activate"
+    },
+    {
+      "method": "POST",
+      "path": "/billing/generate"
+    },
+    {
+      "method": "POST",
+      "path": "/billing/generate-monthly"
+    },
+    {
+      "method": "POST",
+      "path": "/billing/apply-late-fees"
+    },
+    {
+      "method": "GET",
+      "path": "/billing/summary"
+    },
+    {
+      "method": "GET",
+      "path": "/billing/invoices"
+    },
+    {
+      "method": "GET",
+      "path": "/billing/invoices/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/payments/checkout"
+    },
+    {
+      "method": "GET",
+      "path": "/payments"
+    },
+    {
+      "method": "GET",
+      "path": "/payments/:id"
+    },
+    {
+      "method": "GET",
+      "path": "/payments/:id/receipt"
+    },
+    {
+      "method": "POST",
+      "path": "/maintenance"
+    },
+    {
+      "method": "GET",
+      "path": "/maintenance"
+    },
+    {
+      "method": "GET",
+      "path": "/maintenance/dashboard"
+    },
+    {
+      "method": "GET",
+      "path": "/maintenance/:id"
+    },
+    {
+      "method": "PATCH",
+      "path": "/maintenance/:id/assign"
+    },
+    {
+      "method": "PATCH",
+      "path": "/maintenance/:id/status"
+    },
+    {
+      "method": "POST",
+      "path": "/maintenance/:id/updates"
+    },
+    {
+      "method": "PATCH",
+      "path": "/maintenance/:id/priority"
+    },
+    {
+      "method": "POST",
+      "path": "/maintenance-invoices"
+    },
+    {
+      "method": "GET",
+      "path": "/maintenance-invoices"
+    },
+    {
+      "method": "GET",
+      "path": "/maintenance-invoices/:id"
+    },
+    {
+      "method": "PATCH",
+      "path": "/maintenance-invoices/:id/approve"
+    },
+    {
+      "method": "PATCH",
+      "path": "/maintenance-invoices/:id/reject"
+    },
+    {
+      "method": "POST",
+      "path": "/maintenance-invoices/:id/pay"
+    },
+    {
+      "method": "POST",
+      "path": "/expenses"
+    },
+    {
+      "method": "GET",
+      "path": "/expenses"
+    },
+    {
+      "method": "GET",
+      "path": "/expenses/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/financial-reports/generate"
+    },
+    {
+      "method": "GET",
+      "path": "/financial-reports"
+    },
+    {
+      "method": "GET",
+      "path": "/financial-reports/:id/pdf"
+    },
+    {
+      "method": "GET",
+      "path": "/financial-reports/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/distributions/generate"
+    },
+    {
+      "method": "GET",
+      "path": "/distributions"
+    },
+    {
+      "method": "GET",
+      "path": "/distributions/:id"
+    },
+    {
+      "method": "PATCH",
+      "path": "/distributions/:id/approve"
+    },
+    {
+      "method": "POST",
+      "path": "/distributions/:id/pay"
+    },
+    {
+      "method": "GET",
+      "path": "/analytics/occupancy"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/owner"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/unread-count"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications"
+    },
+    {
+      "method": "PATCH",
+      "path": "/notifications/read-all"
+    },
+    {
+      "method": "PATCH",
+      "path": "/notifications/:id/read"
+    },
+    {
+      "method": "POST",
+      "path": "/properties"
+    },
+    {
+      "method": "GET",
+      "path": "/properties"
+    },
+    {
+      "method": "GET",
+      "path": "/properties/:id"
+    },
+    {
+      "method": "PATCH",
+      "path": "/properties/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/buildings"
+    },
+    {
+      "method": "GET",
+      "path": "/buildings"
+    },
+    {
+      "method": "POST",
+      "path": "/units"
+    },
+    {
+      "method": "GET",
+      "path": "/units"
+    },
+    {
+      "method": "GET",
+      "path": "/units/:id"
+    },
+    {
+      "method": "PATCH",
+      "path": "/units/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/owners"
+    },
+    {
+      "method": "GET",
+      "path": "/owners"
+    },
+    {
+      "method": "POST",
+      "path": "/tenants"
+    },
+    {
+      "method": "GET",
+      "path": "/tenants"
+    },
+    {
+      "method": "GET",
+      "path": "/tenants/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/contractors"
+    },
+    {
+      "method": "GET",
+      "path": "/contractors"
+    },
+    {
+      "method": "GET",
+      "path": "/users/managers"
+    }
+  ],
+  "organizationField": null,
+  "enums": {
+    "Role": [
+      "SUPER_ADMIN",
+      "ADMIN",
+      "MANAGER",
+      "TENANT",
+      "OWNER",
+      "CONTRACTOR"
+    ],
+    "UnitStatus": [
+      "AVAILABLE",
+      "OCCUPIED",
+      "MAINTENANCE",
+      "INACTIVE"
+    ],
+    "ApplicationStatus": [
+      "PENDING",
+      "UNDER_REVIEW",
+      "APPROVED",
+      "REJECTED",
+      "WITHDRAWN"
+    ],
+    "LeaseStatus": [
+      "DRAFT",
+      "PENDING_SIGNATURE",
+      "ACTIVE",
+      "EXPIRING",
+      "EXPIRED",
+      "TERMINATED",
+      "RENEWED"
+    ],
+    "InvoiceStatus": [
+      "DRAFT",
+      "PENDING",
+      "PARTIALLY_PAID",
+      "PAID",
+      "OVERDUE",
+      "CANCELLED"
+    ],
+    "PaymentStatus": [
+      "PENDING",
+      "SUCCEEDED",
+      "FAILED",
+      "REFUNDED"
+    ],
+    "TicketPriority": [
+      "LOW",
+      "MEDIUM",
+      "HIGH",
+      "EMERGENCY"
+    ],
+    "TicketStatus": [
+      "OPEN",
+      "ASSIGNED",
+      "IN_PROGRESS",
+      "ON_HOLD",
+      "RESOLVED",
+      "CLOSED",
+      "CANCELLED"
+    ],
+    "InspectionType": [
+      "MOVE_IN",
+      "ROUTINE",
+      "MOVE_OUT"
+    ],
+    "ExpenseCategory": [
+      "MAINTENANCE",
+      "UTILITIES",
+      "INSURANCE",
+      "PROPERTY_TAX",
+      "MANAGEMENT_FEE",
+      "OTHER"
+    ]
+  },
+  "validators": {
+    "POST /auth/register": {
+      "fields": [
+        {
+          "name": "organizationName",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "firstName",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "lastName",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "password",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "POST /auth/login": {
+      "fields": [
+        {
+          "name": "email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "password",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "POST /auth/refresh": {
+      "fields": [
+        {
+          "name": "refreshToken",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "POST /auth/logout": {
+      "fields": [
+        {
+          "name": "refreshToken",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "POST /applications": {
+      "fields": [
+        {
+          "name": "unitId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "monthlyIncome",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "employment",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "POST /applications/:id/credit-consent": {
+      "fields": [
+        {
+          "name": "consentGiven",
+          "type": "boolean",
+          "required": true,
+          "literal": true
+        }
+      ],
+      "known": true
+    },
+    "POST /applications/:id/credit-result": {
+      "fields": [
+        {
+          "name": "creditScore",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "PATCH /applications/:id/review": {
+      "fields": [
+        {
+          "name": "status",
+          "type": "select",
+          "required": true,
+          "options": [
+            "UNDER_REVIEW",
+            "APPROVED",
+            "REJECTED"
+          ]
+        },
+        {
+          "name": "notes",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "POST /leases/:id/renewals": {
+      "fields": [
+        {
+          "name": "newStartDate",
+          "type": "datetime-local",
+          "required": true
+        },
+        {
+          "name": "newEndDate",
+          "type": "datetime-local",
+          "required": true
+        },
+        {
+          "name": "newRent",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "PATCH /leases/:id/renewals/:renewalId/decision": {
+      "fields": [
+        {
+          "name": "decision",
+          "type": "select",
+          "required": true,
+          "options": [
+            "ACCEPTED",
+            "REJECTED"
+          ]
+        }
+      ],
+      "known": true
+    },
+    "POST /leases/:id/inspections": {
+      "fields": [
+        {
+          "name": "scheduledAt",
+          "type": "datetime-local",
+          "required": true
+        },
+        {
+          "name": "inspector",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "PATCH /leases/:id/inspections/:inspectionId/complete": {
+      "fields": [
+        {
+          "name": "condition",
+          "type": "select",
+          "required": true,
+          "options": [
+            "EXCELLENT",
+            "GOOD",
+            "FAIR",
+            "POOR"
+          ]
+        },
+        {
+          "name": "checklist.walls",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "checklist.flooring",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "checklist.plumbing",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "checklist.electrical",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "checklist.appliances",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "checklist.keysReturned",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "deductions",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "POST /leases/:id/deposits/receive": {
+      "fields": [
+        {
+          "name": "confirmed",
+          "type": "boolean",
+          "required": true,
+          "literal": true
+        }
+      ],
+      "known": true
+    },
+    "POST /leases/:id/move-out": {
+      "fields": [
+        {
+          "name": "confirmed",
+          "type": "boolean",
+          "required": true,
+          "literal": true
+        }
+      ],
+      "known": true
+    },
+    "POST /leases/:id/renewals/:renewalId/activate": {
+      "fields": [],
+      "known": true
+    },
+    "POST /leases": {
+      "fields": [
+        {
+          "name": "applicationId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "startDate",
+          "type": "datetime-local",
+          "required": true
+        },
+        {
+          "name": "endDate",
+          "type": "datetime-local",
+          "required": true
+        },
+        {
+          "name": "terms",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "POST /leases/:id/sign": {
+      "fields": [
+        {
+          "name": "signerName",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "consentGiven",
+          "type": "boolean",
+          "required": true,
+          "literal": true
+        },
+        {
+          "name": "documentHash",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "POST /leases/:id/activate": {
+      "fields": [],
+      "known": true
+    },
+    "POST /billing/generate": {
+      "fields": [
+        {
+          "name": "leaseId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "billingPeriod",
+          "type": "month",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "POST /billing/generate-monthly": {
+      "fields": [
+        {
+          "name": "billingPeriod",
+          "type": "month",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "POST /billing/apply-late-fees": {
+      "fields": [],
+      "known": true
+    },
+    "POST /payments/checkout": {
+      "fields": [
+        {
+          "name": "invoiceId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "POST /maintenance": {
+      "fields": [
+        {
+          "name": "unitId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "category",
+          "type": "select",
+          "required": true,
+          "options": [
+            "PLUMBING",
+            "ELECTRICAL",
+            "HVAC",
+            "APPLIANCE",
+            "STRUCTURAL",
+            "SECURITY",
+            "PEST_CONTROL",
+            "CLEANING",
+            "GENERAL",
+            "OTHER"
+          ]
+        },
+        {
+          "name": "priority",
+          "type": "select",
+          "required": false,
+          "options": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "EMERGENCY"
+          ]
+        }
+      ],
+      "known": true
+    },
+    "PATCH /maintenance/:id/assign": {
+      "fields": [
+        {
+          "name": "contractorId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "estimatedCost",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "PATCH /maintenance/:id/status": {
+      "fields": [
+        {
+          "name": "status",
+          "type": "select",
+          "required": true,
+          "options": [
+            "OPEN",
+            "ASSIGNED",
+            "IN_PROGRESS",
+            "ON_HOLD",
+            "RESOLVED",
+            "CLOSED",
+            "CANCELLED"
+          ]
+        },
+        {
+          "name": "message",
+          "type": "textarea",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "POST /maintenance/:id/updates": {
+      "fields": [
+        {
+          "name": "message",
+          "type": "textarea",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "PATCH /maintenance/:id/priority": {
+      "fields": [
+        {
+          "name": "priority",
+          "type": "select",
+          "required": true,
+          "options": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "EMERGENCY"
+          ]
+        }
+      ],
+      "known": true
+    },
+    "POST /maintenance-invoices": {
+      "fields": [
+        {
+          "name": "ticketId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "PATCH /maintenance-invoices/:id/approve": {
+      "fields": [],
+      "known": true
+    },
+    "PATCH /maintenance-invoices/:id/reject": {
+      "fields": [
+        {
+          "name": "reason",
+          "type": "textarea",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "POST /maintenance-invoices/:id/pay": {
+      "fields": [
+        {
+          "name": "confirmed",
+          "type": "boolean",
+          "required": true,
+          "literal": true
+        }
+      ],
+      "known": true
+    },
+    "POST /expenses": {
+      "fields": [
+        {
+          "name": "propertyId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "category",
+          "type": "select",
+          "required": true,
+          "options": [
+            "MAINTENANCE",
+            "UTILITIES",
+            "INSURANCE",
+            "PROPERTY_TAX",
+            "OTHER"
+          ]
+        },
+        {
+          "name": "description",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "expenseDate",
+          "type": "datetime-local",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "POST /financial-reports/generate": {
+      "fields": [
+        {
+          "name": "propertyId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "period",
+          "type": "month",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "POST /distributions/generate": {
+      "fields": [
+        {
+          "name": "ownerId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "period",
+          "type": "month",
+          "required": true
+        }
+      ],
+      "known": true
+    },
+    "PATCH /distributions/:id/approve": {
+      "fields": [],
+      "known": true
+    },
+    "POST /distributions/:id/pay": {
+      "fields": [
+        {
+          "name": "confirmed",
+          "type": "boolean",
+          "required": true,
+          "literal": true
+        }
+      ],
+      "known": true
+    },
+    "PATCH /notifications/read-all": {
+      "fields": [],
+      "known": true
+    },
+    "PATCH /notifications/:id/read": {
+      "fields": [],
+      "known": true
+    },
+    "POST /properties": {
+      "fields": [
+        {
+          "name": "ownerId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "managerId",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "name": "address",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "postalCode",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "required": false,
+          "initial": "US"
+        },
+        {
+          "name": "propertyType",
+          "type": "select",
+          "required": true,
+          "options": [
+            "APARTMENT",
+            "RESIDENTIAL",
+            "COMMERCIAL",
+            "MIXED_USE",
+            "OTHER"
+          ]
+        },
+        {
+          "name": "purchasePrice",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "PATCH /properties/:id": {
+      "fields": [
+        {
+          "name": "ownerId",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "managerId",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "name": "address",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "postalCode",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "required": false,
+          "initial": "US"
+        },
+        {
+          "name": "propertyType",
+          "type": "select",
+          "required": false,
+          "options": [
+            "APARTMENT",
+            "RESIDENTIAL",
+            "COMMERCIAL",
+            "MIXED_USE",
+            "OTHER"
+          ]
+        },
+        {
+          "name": "purchasePrice",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "POST /buildings": {
+      "fields": [
+        {
+          "name": "propertyId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "floors",
+          "type": "number",
+          "required": false,
+          "initial": 1
+        }
+      ],
+      "known": true
+    },
+    "POST /units": {
+      "fields": [
+        {
+          "name": "buildingId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "unitNumber",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "bedrooms",
+          "type": "number",
+          "required": false,
+          "initial": 1
+        },
+        {
+          "name": "bathrooms",
+          "type": "number",
+          "required": false,
+          "initial": 1
+        },
+        {
+          "name": "squareFeet",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "monthlyRent",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "deposit",
+          "type": "number",
+          "required": false,
+          "initial": 0
+        },
+        {
+          "name": "description",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "PATCH /units/:id": {
+      "fields": [
+        {
+          "name": "unitNumber",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "bedrooms",
+          "type": "number",
+          "required": false,
+          "initial": 1
+        },
+        {
+          "name": "bathrooms",
+          "type": "number",
+          "required": false,
+          "initial": 1
+        },
+        {
+          "name": "squareFeet",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "monthlyRent",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "deposit",
+          "type": "number",
+          "required": false,
+          "initial": 0
+        },
+        {
+          "name": "description",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "POST /owners": {
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "POST /tenants": {
+      "fields": [
+        {
+          "name": "firstName",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "lastName",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "emergencyContact",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "known": true
+    },
+    "POST /contractors": {
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "specialty",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "known": true
+    }
+  },
+  "access": {
+    "GET /auth/admin-check": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /applications/available-units": [
+      "TENANT"
+    ],
+    "POST /applications": [
+      "TENANT"
+    ],
+    "GET /applications": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "POST /applications/:id/credit-consent": [
+      "TENANT"
+    ],
+    "POST /applications/:id/credit-result": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "PATCH /applications/:id/review": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "POST /leases/:id/renewals": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /leases/:id/renewals": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "PATCH /leases/:id/renewals/:renewalId/decision": [
+      "TENANT"
+    ],
+    "POST /leases/:id/inspections": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /leases/:id/inspections": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "PATCH /leases/:id/inspections/:inspectionId/complete": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "POST /leases/:id/deposits/receive": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /leases/:id/deposits": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "POST /leases/:id/move-out": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "POST /leases/:id/renewals/:renewalId/activate": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "POST /leases": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /leases": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "GET /leases/:id": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "POST /leases/:id/sign": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "POST /leases/:id/activate": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "POST /billing/generate": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "POST /billing/generate-monthly": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "POST /billing/apply-late-fees": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /billing/summary": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "GET /billing/invoices": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "GET /billing/invoices/:id": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "POST /payments/checkout": [
+      "TENANT"
+    ],
+    "GET /payments": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "GET /payments/:id": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "GET /payments/:id/receipt": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT"
+    ],
+    "POST /maintenance": [
+      "TENANT"
+    ],
+    "GET /maintenance": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT",
+      "CONTRACTOR"
+    ],
+    "GET /maintenance/dashboard": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT",
+      "CONTRACTOR"
+    ],
+    "GET /maintenance/:id": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT",
+      "CONTRACTOR"
+    ],
+    "PATCH /maintenance/:id/assign": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "PATCH /maintenance/:id/status": [
+      "ADMIN",
+      "MANAGER",
+      "CONTRACTOR"
+    ],
+    "POST /maintenance/:id/updates": [
+      "ADMIN",
+      "MANAGER",
+      "TENANT",
+      "CONTRACTOR"
+    ],
+    "PATCH /maintenance/:id/priority": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "POST /maintenance-invoices": [
+      "CONTRACTOR"
+    ],
+    "GET /maintenance-invoices": [
+      "ADMIN",
+      "MANAGER",
+      "CONTRACTOR"
+    ],
+    "GET /maintenance-invoices/:id": [
+      "ADMIN",
+      "MANAGER",
+      "CONTRACTOR"
+    ],
+    "PATCH /maintenance-invoices/:id/approve": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "PATCH /maintenance-invoices/:id/reject": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "POST /maintenance-invoices/:id/pay": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "POST /expenses": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /expenses": [
+      "ADMIN",
+      "MANAGER",
+      "OWNER"
+    ],
+    "GET /expenses/:id": [
+      "ADMIN",
+      "MANAGER",
+      "OWNER"
+    ],
+    "POST /financial-reports/generate": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /financial-reports": [
+      "ADMIN",
+      "MANAGER",
+      "OWNER"
+    ],
+    "GET /financial-reports/:id/pdf": [
+      "ADMIN",
+      "MANAGER",
+      "OWNER"
+    ],
+    "GET /financial-reports/:id": [
+      "ADMIN",
+      "MANAGER",
+      "OWNER"
+    ],
+    "POST /distributions/generate": [
+      "ADMIN"
+    ],
+    "GET /distributions": [
+      "ADMIN",
+      "OWNER"
+    ],
+    "GET /distributions/:id": [
+      "ADMIN",
+      "OWNER"
+    ],
+    "PATCH /distributions/:id/approve": [
+      "ADMIN"
+    ],
+    "POST /distributions/:id/pay": [
+      "ADMIN"
+    ],
+    "GET /analytics/occupancy": [
+      "ADMIN",
+      "MANAGER",
+      "OWNER"
+    ],
+    "GET /dashboard/owner": [
+      "OWNER"
+    ],
+    "POST /properties": [
+      "ADMIN"
+    ],
+    "GET /properties": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /properties/:id": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "PATCH /properties/:id": [
+      "ADMIN"
+    ],
+    "POST /buildings": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /buildings": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "POST /units": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /units": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /units/:id": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "PATCH /units/:id": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "POST /owners": [
+      "ADMIN"
+    ],
+    "GET /owners": [
+      "ADMIN"
+    ],
+    "POST /tenants": [
+      "ADMIN"
+    ],
+    "GET /tenants": [
+      "ADMIN"
+    ],
+    "GET /tenants/:id": [
+      "ADMIN"
+    ],
+    "POST /contractors": [
+      "ADMIN"
+    ],
+    "GET /contractors": [
+      "ADMIN",
+      "MANAGER"
+    ],
+    "GET /users/managers": [
+      "ADMIN"
+    ]
+  },
+  "warnings": []
+}

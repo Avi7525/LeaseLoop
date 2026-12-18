@@ -1,3 +1,4 @@
+import { startNotificationScheduler, stopNotificationScheduler } from './modules/notifications/notification.scheduler.js';
 import dotenv from 'dotenv';
 import app from './app.js';
 import prisma from './config/database.js';
@@ -24,6 +25,7 @@ const server = app.listen(PORT, () => {
 
     try {
         startBillingScheduler();
+        startNotificationScheduler();
     } catch (error) {
         console.error(
             '[Billing] Scheduler startup failed:',
@@ -40,6 +42,7 @@ const shutdown = () => {
     console.log('Shutting down LeaseLoop server...');
 
     stopBillingScheduler();
+    stopNotificationScheduler();
 
     const timeout = setTimeout(() => {
         console.error('Graceful shutdown timed out');

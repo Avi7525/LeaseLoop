@@ -21,3 +21,11 @@ React, Express, PostgreSQL, Prisma, Stripe and BullMQ.
 ## Status
 
 Under active development.
+
+## LeaseLoop final delivery documentation
+
+- [Scope and submission checklist](docs/FINAL-DELIVERY.md)
+- [API reference](docs/API-REFERENCE.md)
+- [Deployment guide](docs/DEPLOYMENT.md)
+- [Ten-minute demo outline](docs/DEMO-SCRIPT.md)
+- [Test evidence](docs/TEST-EVIDENCE.md)

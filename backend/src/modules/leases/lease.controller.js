@@ -28,7 +28,7 @@ const leaseScope = req => ({
     } : {})
 });
 
-const documentHash = lease => {
+export const documentHash = lease => {
     const document = JSON.stringify({
         leaseNumber: lease.leaseNumber,
         tenantId: lease.tenantId,

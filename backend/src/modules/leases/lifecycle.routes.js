@@ -1,3 +1,4 @@
+import { activateRenewal } from './renewal-handover.controller.js';
 import { Router } from 'express';
 
 import {
@@ -78,6 +79,12 @@ router.post(
     staff,
     validate(schema.settlementSchema),
     asyncHandler(controller.settleMoveOut)
+);
+
+router.post(
+    '/:id/renewals/:renewalId/activate',
+    staff,
+    asyncHandler(activateRenewal)
 );
 
 export default router;
