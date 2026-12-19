@@ -126,6 +126,8 @@ export async function createCheckout(req, res) {
             client_reference_id: payment.id,
 
             metadata: {
+                application: 'leaseloop',
+                environment: process.env.STRIPE_PAYMENT_ENVIRONMENT || 'development',
                 paymentId: payment.id,
                 invoiceId: payment.invoiceId,
                 organizationId: req.organizationId
@@ -205,5 +207,3 @@ export async function getPayment(req, res) {
 
     return success(res, payment, 'Payment retrieved');
 }
-
-

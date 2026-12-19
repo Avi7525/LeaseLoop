@@ -14,7 +14,7 @@ const PORT = process.env.PORT || 5001;
 
 let shuttingDown = false;
 
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, async () => {
     console.log('========================================');
     console.log('       LEASELOOP BACKEND STARTED        ');
     console.log('========================================');
@@ -24,8 +24,14 @@ const server = app.listen(PORT, () => {
     console.log('========================================');
 
     try {
-        startBillingScheduler();
         startNotificationScheduler();
+    } catch (error) {
+        console.error("[Notifications] Startup failed:", error.message);
+    }
+
+    try {
+        await startBillingScheduler();
+
     } catch (error) {
         console.error(
             '[Billing] Scheduler startup failed:',
@@ -41,7 +47,7 @@ const shutdown = () => {
 
     console.log('Shutting down LeaseLoop server...');
 
-    stopBillingScheduler();
+
     stopNotificationScheduler();
 
     const timeout = setTimeout(() => {
@@ -53,6 +59,7 @@ const shutdown = () => {
 
     server.close(async () => {
         try {
+            await stopBillingScheduler();
             await prisma.$disconnect();
             clearTimeout(timeout);
 

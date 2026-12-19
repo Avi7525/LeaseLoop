@@ -5,7 +5,7 @@ import { toCents } from './payment.utils.js';
 import { isLateFeeApplicable } from '../billing/billing.utils.js';
 
 async function processSession(session, eventType) {
-    const paymentId = session.metadata?.paymentId;
+    const metadata = session.metadata || {}; const environment = process.env.STRIPE_PAYMENT_ENVIRONMENT || "development"; if ((metadata.application && metadata.application !== "leaseloop") || (metadata.environment && metadata.environment !== environment)) { console.log("[Stripe] Ignoring unrelated checkout:", session.id); return; } const paymentId = metadata.paymentId;
 
     if (!paymentId) {
         return;
