@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { request, download } from './leaseloop/api';
 import contract,{ sections,forSection,isRowAction,lookupPaths,routeExists,routePermitted,leaseSubresources } from './leaseloop/workflows';
 import './App.css';
@@ -16,7 +16,7 @@ function rowsOf(data){
 }
 const rowId=r=>r?.id??r?.propertyId??r?.unitId??r?.invoiceId;
 function display(v){
- if(v===undefined||v===null)return '—';
+ if(v===undefined||v===null)return 'â€”';
  if(typeof v==='boolean')return v?'Yes':'No';
  if(typeof v==='object')return v.name??v.title??v.number??v.email??'View details';
  if(typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(v))return new Date(v).toLocaleDateString();
@@ -42,23 +42,23 @@ function Login({onLogin}){
  return <main className="login-layout"><section className="login-brand">
   <div className="brand"><span className="mark">L</span> LeaseLoop</div>
   <div><span className="eyebrow">PROPERTY MANAGEMENT</span><h1>Manage every lease.<br/>Stay in control.</h1><p>One workspace for applications, leasing, rent, property maintenance and owner finances.</p></div>
-  <small>LeaseLoop • Multi-role property management</small>
+  <small>LeaseLoop â€¢ Multi-role property management</small>
  </section><section className="login-side"><form className="login-form" onSubmit={submit}>
   <h2>Welcome back</h2><p>Sign in to access your workspace.</p>
   {error&&<div className="error">{error}</div>}
   {contract.organizationField&&<label>{pretty(contract.organizationField)}<input value={organization} required onChange={e=>setOrganization(e.target.value)}/></label>}
   <label>Email address<input type="email" autoComplete="username" value={email} required onChange={e=>setEmail(e.target.value)}/></label>
   <label>Password<input type="password" autoComplete="current-password" value={password} required onChange={e=>setPassword(e.target.value)}/></label>
-  <button className="primary full" disabled={busy}>{busy?'Signing in…':'Sign in'}</button>
+  <button className="primary full" disabled={busy}>{busy?'Signing inâ€¦':'Sign in'}</button>
  </form></section></main>
 }
 
 function Modal({title,children,close}){
  useEffect(()=>{const handler=e=>{if(e.key==='Escape')close()};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[close]);
- return <div className="modal-backdrop" onClick={close}><section className="modal" role="dialog" aria-modal="true" aria-label={title} onClick={e=>e.stopPropagation()}><div className="modal-heading"><h2>{title}</h2><button aria-label="Close" onClick={close}>×</button></div>{children}</section></div>
+ return <div className="modal-backdrop" onClick={close}><section className="modal" role="dialog" aria-modal="true" aria-label={title} onClick={e=>e.stopPropagation()}><div className="modal-heading"><h2>{title}</h2><button aria-label="Close" onClick={close}>Ã—</button></div>{children}</section></div>
 }
 function Details({data,depth=0}){
- if(data===null||data===undefined)return <span>—</span>;
+ if(data===null||data===undefined)return <span>â€”</span>;
  if(typeof data!=='object')return <span>{display(data)}</span>;
  if(depth>4)return <p>Additional details omitted.</p>;
  if(Array.isArray(data))return data.length?<div className="detail-list">{data.map((v,i)=><div className="detail-item" key={rowId(v)??i}><Details data={v} depth={depth+1}/></div>)}</div>:<p className="muted">No records.</p>;
@@ -179,7 +179,7 @@ function ActionForm({item,row,session,resource,close,done}){
   </label>)}
   {item.raw&&<label>Additional request data (JSON)<textarea value={raw} onChange={e=>setRaw(e.target.value)}/><small className="muted">This validator could not be detected automatically. Consult the local API schema before submitting.</small></label>}
   {!visible.length&&!item.raw&&<p>Confirm this operation.</p>}
-  <div className="form-footer"><button type="button" onClick={close}>Cancel</button><button className="primary" disabled={busy}>{busy?'Processing…':'Confirm'}</button></div>
+  <div className="form-footer"><button type="button" onClick={close}>Cancel</button><button className="primary" disabled={busy}>{busy?'Processingâ€¦':'Confirm'}</button></div>
  </form></Modal>
 }
 function RecordDialog({resource,record,session,close}){
@@ -203,7 +203,93 @@ function RecordDialog({resource,record,session,close}){
   <Details data={data}/>{Object.entries(children).map(([label,value])=><details className="nested" key={label}><summary>{label}</summary><Details data={value}/></details>)}
  </Modal>
 }
+function SafeWorkspace({session,logout}){
+ const role=session.user.role;
+ const isSuperAdmin=role==='SUPER_ADMIN';
+
+ return (
+  <div className="workspace">
+   <aside className="sidebar">
+    <div className="brand">
+     <span className="mark">L</span> LeaseLoop
+    </div>
+    <div className="workspace-role">
+     {pretty(role)} workspace
+    </div>
+    <nav>
+     <button className="active">Overview</button>
+    </nav>
+    <button className="logout" onClick={logout}>
+     Sign out
+    </button>
+   </aside>
+
+   <main className="main">
+    <header className="topbar">
+     <div>
+      <div className="eyebrow">LeaseLoop Platform</div>
+      <h1>{isSuperAdmin?'Super Admin Dashboard':'Account Overview'}</h1>
+     </div>
+    </header>
+
+    <section className="panel">
+     <h2>Welcome, {session.user.firstName??pretty(role)}</h2>
+     <div className="success">
+      Authentication successful
+     </div>
+     <div className="metric-grid">
+      <div className="metric">
+       <small>Account role</small>
+       <strong>{pretty(role)}</strong>
+      </div>
+      <div className="metric">
+       <small>Session status</small>
+       <strong>Authenticated</strong>
+      </div>
+      <div className="metric">
+       <small>Organization access</small>
+       <strong>{session.user.organizationId?'Assigned':'Not assigned'}</strong>
+      </div>
+     </div>
+    </section>
+
+    <section className="panel">
+     <h3>Account information</h3>
+     <Details data={{
+      email:session.user.email,
+      role:role,
+      organizationId:session.user.organizationId
+     }}/>
+    </section>
+
+    <section className="panel">
+     <h3>Platform access</h3>
+     <p>
+      {isSuperAdmin
+       ? 'Platform management APIs are not currently available. Use an organization administrator account for property and financial management.'
+       : 'No permitted workspace sections are available for this account.'}
+     </p>
+     <div className="notice">
+      Organization-level access restrictions remain enabled.
+     </div>
+    </section>
+   </main>
+  </div>
+ );
+}
+
 function Workspace({session,logout}){
+ const role=session.user.role;
+ const menu=sections.filter(s=>s.roles.includes(role)&&(!s.path||routePermitted('GET',role==='OWNER'&&s.ownerPath?s.ownerPath:s.path,role)));
+
+ if(role==='SUPER_ADMIN'||menu.length===0){
+  return <SafeWorkspace session={session} logout={logout}/>;
+ }
+
+ return <OrganizationWorkspace session={session} logout={logout}/>;
+}
+
+function OrganizationWorkspace({session,logout}){
  const role=session.user.role,token=session.token;
  const menu=sections.filter(s=>s.roles.includes(role)&&(!s.path||routePermitted('GET',role==='OWNER'&&s.ownerPath?s.ownerPath:s.path,role)));
  const [page,setPage]=useState('overview'),[data,setData]=useState(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[loading,setLoading]=useState(false),[revision,setRevision]=useState(0),[modal,setModal]=useState(null),[serverPage,setServerPage]=useState(1),[unread,setUnread]=useState(0);
@@ -242,7 +328,7 @@ function Workspace({session,logout}){
  <main className="main"><header className="topbar"><div><div className="eyebrow">{pretty(role)} workspace</div><h1>{section.label}</h1></div><div className="profile"><span className="avatar">{(session.user.firstName??session.user.name??role).slice(0,1).toUpperCase()}</span><div><strong>{session.user.firstName??session.user.name??pretty(role)}</strong><small>{pretty(role)}</small></div></div></header>
  {error&&<div className="error" role="alert">{error}</div>}{notice&&<div className="success" role="status">{notice}</div>}
  <div className="toolbar"><div className="toolbar-actions">{actions.filter(a=>!isRowAction(a)).map(a=><button className="primary" key={a.label} onClick={()=>setModal({item:a})}>{a.label}</button>)}</div><button onClick={()=>setRevision(r=>r+1)}>Refresh</button></div>
- {loading?<div className="empty">Loading workspace…</div>:rows?<section className="panel"><DataTable rows={rows} rowActions={actions.filter(isRowAction)} onAction={(item,record)=>setModal({item,record})} onDetails={details} onDownload={['reports','payments'].includes(page)?pdf:null}/>{canPage&&<div className="pagination"><button disabled={current<=1} onClick={()=>setServerPage(current-1)}>Previous API page</button><span>Page {current} / {pages} • {total} total</span><button disabled={current>=pages} onClick={()=>setServerPage(current+1)}>Next API page</button></div>}</section>:error?<div className="empty">Unable to load this section.</div>:<MetricData data={data} onDetails={details}/>}
+ {loading?<div className="empty">Loading workspaceâ€¦</div>:rows?<section className="panel"><DataTable rows={rows} rowActions={actions.filter(isRowAction)} onAction={(item,record)=>setModal({item,record})} onDetails={details} onDownload={['reports','payments'].includes(page)?pdf:null}/>{canPage&&<div className="pagination"><button disabled={current<=1} onClick={()=>setServerPage(current-1)}>Previous API page</button><span>Page {current} / {pages} â€¢ {total} total</span><button disabled={current>=pages} onClick={()=>setServerPage(current+1)}>Next API page</button></div>}</section>:error?<div className="empty">Unable to load this section.</div>:<MetricData data={data} onDetails={details}/>}
  {modal?.item&&<ActionForm key={modal.item.label+rowId(modal.record)} item={modal.item} row={modal.record} session={session} resource={section} close={close} done={done}/>}
  {modal?.record&&!modal.item&&<RecordDialog resource={section} record={modal.record} session={session} close={close}/>}
  </main></div>
