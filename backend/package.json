@@ -43,5 +43,17 @@
     "prisma": "^6.19.3",
     "supertest": "^7.3.2",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.0",
+      "effect": "3.22.1"
+    },
+    "swagger-jsdoc": {
+      "glob": "14.0.6"
+    },
+    "glob": {
+      "minimatch": "11.0.8"
+    }
   }
 }
