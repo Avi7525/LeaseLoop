@@ -124,7 +124,7 @@ export async function runBillingJob(now = new Date()) {
                 console.error(
                     'Billing generation failed:',
                     candidate.id,
-                    error.code || error.message
+                    (typeof error.code === 'string' && /^(P[0-9]{4}|E[A-Z0-9_]{2,24})$/.test(error.code) ? error.code : 'OPERATION_FAILED')
                 );
             }
         }
@@ -232,7 +232,7 @@ export async function runBillingJob(now = new Date()) {
             console.error(
                 'Late fee processing failed:',
                 candidate.id,
-                error.code || error.message
+                (typeof error.code === 'string' && /^(P[0-9]{4}|E[A-Z0-9_]{2,24})$/.test(error.code) ? error.code : 'OPERATION_FAILED')
             );
         }
     }

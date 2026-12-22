@@ -26,7 +26,7 @@ const server = app.listen(PORT, async () => {
     try {
         startNotificationScheduler();
     } catch (error) {
-        console.error("[Notifications] Startup failed:", error.message);
+        console.error("[Notifications] Startup failed:", 'OPERATION_FAILED');
     }
 
     try {
@@ -35,7 +35,7 @@ const server = app.listen(PORT, async () => {
     } catch (error) {
         console.error(
             '[Billing] Scheduler startup failed:',
-            error.message
+            'OPERATION_FAILED'
         );
     }
 });
@@ -67,7 +67,7 @@ const shutdown = () => {
 
             process.exit(0);
         } catch (error) {
-            console.error('Shutdown failed:', error.message);
+            console.error('Shutdown failed:', 'OPERATION_FAILED');
             process.exit(1);
         }
     });

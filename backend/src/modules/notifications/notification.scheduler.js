@@ -14,7 +14,7 @@ async function tick() {
         const result = await runBusinessNotifications();
         console.log('[Notifications]', result);
     } catch (error) {
-        console.error('[Notifications]', error.message);
+        console.error('[Notifications]', 'OPERATION_FAILED');
     } finally {
         running = false;
     }

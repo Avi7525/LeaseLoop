@@ -1,4 +1,4 @@
-﻿import { Queue, Worker } from 'bullmq';
+import { Queue, Worker } from 'bullmq';
 import Redis from 'ioredis';
 import { runBillingJob } from '../jobs/billing.job.js';
 
@@ -53,8 +53,8 @@ async function initializeScheduler() {
         connection: queueRedis
     });
 
-    queue.on('error', error => {
-        console.error('[Billing] Queue error:', error.message);
+    queue.on('error', () => {
+        console.error('[Billing] Queue operation failed');
     });
 
     await queue.waitUntilReady();
@@ -93,12 +93,12 @@ async function initializeScheduler() {
         console.error(
             '[Billing] Job failed:',
             job?.id,
-            error.message
+            'BILLING_JOB_FAILED'
         );
     });
 
-    worker.on('error', error => {
-        console.error('[Billing] Worker error:', error.message);
+    worker.on('error', () => {
+        console.error('[Billing] Worker operation failed');
     });
 
     await worker.waitUntilReady();
@@ -129,8 +129,8 @@ async function initializeScheduler() {
         }
     );
 
-    void worker.run().catch(error => {
-        console.error('[Billing] Worker stopped:', error.message);
+    void worker.run().catch(() => {
+        console.error('[Billing] Worker execution failed');
     });
 
     console.log(

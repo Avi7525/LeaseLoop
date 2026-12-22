@@ -13,7 +13,7 @@ try {
     }
 
 } catch (error) {
-    console.error(error);
+    console.error('[Billing] Manual billing execution failed');
     process.exitCode = 1;
 
 } finally {
